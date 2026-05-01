@@ -79,6 +79,16 @@ final class ReaderViewModel {
             }
         }
 
+        let localPages = CuratedCatalog.pages(for: comicId, order: episode.order)
+        if !localPages.isEmpty {
+            guard !Task.isCancelled, activeLoadSequence == loadSequence else { return }
+            pages = localPages
+            paginationPage = 1
+            paginationTotalPages = 1
+            errorMessage = nil
+            return
+        }
+
         var loadedPages: [ComicPage] = []
         var nextPage = 1
         var resolvedPaginationPage = 0

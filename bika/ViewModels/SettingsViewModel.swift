@@ -68,13 +68,7 @@ final class BlockedCategoriesViewModel {
         isLoading = true
         errorMessage = nil
         defer { isLoading = false }
-
-        do {
-            let response: APIResponse<CategoriesData> = try await client.send(.categories())
-            categories = response.data?.categories.filter { $0.isWeb != true } ?? []
-        } catch {
-            errorMessage = error.localizedDescription
-        }
+        categories = CuratedCatalog.categories
     }
 
     func toggleCategory(_ category: String) {

@@ -44,7 +44,7 @@ struct CommentCardView: View {
                 .buttonStyle(.plain)
 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(comment.user?.name ?? "匿名")
+                    Text(comment.user?.displayName ?? "用户552")
                         .font(.subheadline.weight(.medium))
 
                     HStack(spacing: 4) {
@@ -158,7 +158,7 @@ struct UserProfileOverlay: ViewModifier {
                                 }
                         }
 
-                        Text(user.name ?? "匿名")
+                        Text(user.displayName)
                             .font(.title3.bold())
 
                         if let title = user.title, !title.isEmpty {

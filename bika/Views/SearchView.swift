@@ -15,13 +15,6 @@ struct SearchView: View {
         blockedManager.filterComics(viewModel.comics)
     }
 
-    private let quickCategories = [
-        "嗶咔漢化", "全彩", "長篇", "同人",
-        "純愛", "百合花園", "耽美花園", "偽娘哲學",
-        "後宮閃光", "凌辱", "SM", "足控",
-        "單行本", "短篇", "圓神領域", "碧藍幻想",
-    ]
-
     var body: some View {
         VStack(spacing: 0) {
             // Search bar
@@ -103,7 +96,7 @@ struct SearchView: View {
                     .padding(.top, 8)
 
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 75))], spacing: 8) {
-                    ForEach(quickCategories, id: \.self) { cat in
+                    ForEach(CuratedCatalog.categoryTitles, id: \.self) { cat in
                         Button {
                             viewModel.keyword = cat
                             Task { await viewModel.search() }

@@ -48,6 +48,15 @@ final class ComicListViewModel {
 
     func loadPage(_ page: Int) async {
         guard page >= 1 else { return }
+        if CuratedCatalog.isCuratedCategory(category) {
+            errorMessage = nil
+            comics = []
+            currentPage = 1
+            totalPages = 1
+            lastVisitedPage = 1
+            saveNavigationState(anchorComicID: nil)
+            return
+        }
         let requestID = beginRequest()
         let requestedSort = sortMode
 

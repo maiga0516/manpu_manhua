@@ -99,7 +99,7 @@ struct ProfileView: View {
                 MediaImageView(media: profile.avatar, cornerRadius: 40)
                     .frame(width: 80, height: 80)
 
-                Text(profile.name)
+                Text(profile.displayName)
                     .font(.title2.bold())
 
                 if let title = profile.title, !title.isEmpty {

@@ -6,6 +6,12 @@ nonisolated struct Media: Decodable, Sendable, Hashable {
     let fileServer: String?
 
     var imageURL: URL? {
+        if path.hasPrefix("/") {
+            return URL(fileURLWithPath: path)
+        }
+        if path.hasPrefix("http://") || path.hasPrefix("https://") {
+            return URL(string: path)
+        }
         let server = fileServer ?? "https://storage1.picacomic.com"
         let base = server.hasSuffix("/") ? server : server + "/"
         let normalizedPath = path.hasPrefix("static/") ? path : "static/\(path)"
@@ -30,5 +36,11 @@ nonisolated struct Creator: Decodable, Sendable {
         case id = "_id"
         case gender, name, title, verified, exp, level
         case characters, role, avatar, slogan
+    }
+}
+
+extension Creator {
+    var displayName: String {
+        "用户552"
     }
 }

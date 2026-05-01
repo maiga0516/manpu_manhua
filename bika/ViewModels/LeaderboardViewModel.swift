@@ -32,19 +32,40 @@ final class LeaderboardViewModel {
 
     func load() async {
         let requestID = beginRequest()
-        let requestedType = selectedType
         errorMessage = nil
 
-        do {
-            let response: APIResponse<LeaderboardData> = try await client.send(.leaderboard(type: requestedType))
-            guard requestID == activeRequestID else { return }
-            comics = response.data?.comics ?? []
-            errorMessage = nil
-            saveNavigationState(anchorComicID: pendingRestoreComicID)
-        } catch {
-            guard requestID == activeRequestID else { return }
-            errorMessage = error.localizedDescription
+        let client = self.client
+        let resolvedComics = await withTaskGroup(of: (Int, Comic?).self, returning: [Comic].self) { group in
+            for (index, entry) in CuratedCatalog.leaderboardEntries.enumerated() {
+                group.addTask {
+                    do {
+                        let response: APIResponse<ComicsData> = try await client.send(
+                            .search(keyword: entry.searchKeyword, page: 1, sort: .defaultSort)
+                        )
+                        let docs = response.data?.comics.docs ?? []
+                        return (index, CuratedCatalog.matchedComic(for: entry, in: docs))
+                    } catch {
+                        return (index, nil)
+                    }
+                }
+            }
+
+            var ordered = Array<Comic?>(repeating: nil, count: CuratedCatalog.leaderboardEntries.count)
+            for await (index, comic) in group {
+                ordered[index] = comic
+            }
+
+            return ordered.enumerated().map { index, comic in
+                CuratedCatalog.leaderboardComic(
+                    for: CuratedCatalog.leaderboardEntries[index],
+                    matchedComic: comic
+                )
+            }
         }
+
+        guard requestID == activeRequestID else { return }
+        comics = resolvedComics
+        saveNavigationState(anchorComicID: pendingRestoreComicID)
 
         finishRequest(requestID)
     }

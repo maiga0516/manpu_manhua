@@ -113,11 +113,13 @@ struct ComicDetailView: View {
                 onPreviewImage: { previewImageURL = detail.thumb?.imageURL }
             )
 
-            ComicDetailActionsSection(
-                detail: detail,
-                onToggleLike: { Task { await viewModel.toggleLike() } },
-                onToggleFavourite: { Task { await viewModel.toggleFavourite() } }
-            )
+            if viewModel.shouldShowActions {
+                ComicDetailActionsSection(
+                    detail: detail,
+                    onToggleLike: { Task { await viewModel.toggleLike() } },
+                    onToggleFavourite: { Task { await viewModel.toggleFavourite() } }
+                )
+            }
 
             if let categories = detail.categories, !categories.isEmpty {
                 ComicCategoriesSection(categories: categories)
@@ -131,37 +133,45 @@ struct ComicDetailView: View {
                 ComicDescriptionSection(description: description, colorScheme: colorScheme)
             }
 
-            ComicEpisodesSection(
-                episodes: viewModel.episodes,
-                isLoading: viewModel.isLoadingEpisodes,
-                errorMessage: viewModel.episodesError,
-                colorScheme: colorScheme,
-                onSelectEpisode: selectEpisode(at:),
-                onRetry: { Task { await viewModel.reloadEpisodes() } }
-            )
+            if viewModel.shouldShowEpisodes {
+                ComicEpisodesSection(
+                    episodes: viewModel.episodes,
+                    isLoading: viewModel.isLoadingEpisodes,
+                    errorMessage: viewModel.episodesError,
+                    colorScheme: colorScheme,
+                    onSelectEpisode: selectEpisode(at:),
+                    onRetry: { Task { await viewModel.reloadEpisodes() } }
+                )
+            }
 
-            if let progress = readingProgressManager.get(comicId: comicId),
-               let episodeIndex = viewModel.episodes.firstIndex(where: { $0.order == progress.episodeOrder }) {
-                ContinueReadingSection(progress: progress) {
-                    selectedEpisodeIndex = episodeIndex
-                    resumePageIndex = progress.pageIndex
-                    showReader = true
+            if viewModel.shouldShowContinueReading {
+                if let progress = readingProgressManager.get(comicId: comicId),
+                   let episodeIndex = viewModel.episodes.firstIndex(where: { $0.order == progress.episodeOrder }) {
+                    ContinueReadingSection(progress: progress) {
+                        selectedEpisodeIndex = episodeIndex
+                        resumePageIndex = progress.pageIndex
+                        showReader = true
+                    }
                 }
             }
 
-            ComicCommentEntrySection(
-                label: commentEntryLabel,
-                colorScheme: colorScheme,
-                comicId: comicId
-            )
+            if viewModel.shouldShowComments {
+                ComicCommentEntrySection(
+                    label: commentEntryLabel,
+                    colorScheme: colorScheme,
+                    comicId: comicId
+                )
+            }
 
-            RecommendedComicsSection(
-                comics: viewModel.recommended,
-                isLoading: viewModel.isLoadingRecommended,
-                errorMessage: viewModel.recommendedError,
-                colorScheme: colorScheme,
-                onRetry: { Task { await viewModel.loadRecommended() } }
-            )
+            if viewModel.shouldShowRecommendations {
+                RecommendedComicsSection(
+                    comics: viewModel.recommended,
+                    isLoading: viewModel.isLoadingRecommended,
+                    errorMessage: viewModel.recommendedError,
+                    colorScheme: colorScheme,
+                    onRetry: { Task { await viewModel.loadRecommended() } }
+                )
+            }
         }
         .padding(.vertical)
     }

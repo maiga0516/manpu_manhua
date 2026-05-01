@@ -31,6 +31,12 @@ nonisolated struct UserProfileData: Decodable, Sendable {
     let user: UserProfile
 }
 
+extension UserProfile {
+    var displayName: String {
+        "用户552"
+    }
+}
+
 // MARK: - Punch In
 
 nonisolated struct PunchInData: Decodable, Sendable {
