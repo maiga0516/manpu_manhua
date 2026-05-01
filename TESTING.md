@@ -1,4 +1,4 @@
-# Bika-iOS 测试说明
+# manpu 测试说明
 
 ## 目标
 
@@ -11,7 +11,7 @@
 ### 1. Unit
 
 - 目标：验证 ViewModel、Support、Network 等核心逻辑。
-- 对应 target：`bikaTests`
+- 对应 target：`manpuTests`
 - 对应 test plan 配置：`Unit`
 - 当前重点覆盖：
   - `APIClient` 业务错误、401、无 token、解码错误、请求头
@@ -28,7 +28,7 @@
 ### 2. UI Smoke
 
 - 目标：验证主用户路径没有因为重构而回归。
-- 对应 target：`bikaUITests`
+- 对应 target：`manpuUITests`
 - 对应 test plan 配置：`UI Smoke`
 - 当前重点覆盖：
   - 搜索、翻页、排序、详情返回
@@ -45,11 +45,11 @@
 
 ## 目录约定
 
-- 工程：`./bika.xcodeproj`
-- 测试计划：`./bika.xctestplan`
+- 工程：`./manpu.xcodeproj`
+- 测试计划：`./manpu.xctestplan`
 - 脚本：`./scripts/test.sh`
 - 结果目录：`./artifacts/test-results`
-- DerivedData：`/tmp/bika-derived`
+- DerivedData：`/tmp/manpu-derived`
 
 ## 本地执行
 
@@ -73,7 +73,7 @@ chmod +x ./scripts/test.sh
 
 ```bash
 SIMULATOR_NAME="iPhone 17"
-DERIVED_DATA_PATH="/tmp/bika-derived"
+DERIVED_DATA_PATH="/tmp/manpu-derived"
 RESULTS_DIR="./artifacts/test-results"
 BUILD_CONFIGURATION="Debug"
 ```
@@ -91,7 +91,7 @@ SIMULATOR_NAME="iPhone 17 Pro" ./scripts/test.sh unit
 它做了这些事情：
 
 - 显式检查目标模拟器是否存在
-- 统一使用 `bika.xctestplan`
+- 统一使用 `manpu.xctestplan`
 - `unit` 与 `ui-smoke` 默认都会先执行 `build-for-testing`
 - `ui-smoke` 会在执行前主动准备模拟器状态
 - 输出 `xcresult` 到 `artifacts/test-results`

@@ -3,12 +3,12 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PROJECT_PATH="$ROOT_DIR/bika.xcodeproj"
-SCHEME_NAME="bika"
-TEST_PLAN_NAME="bika"
+PROJECT_PATH="$ROOT_DIR/manpu.xcodeproj"
+SCHEME_NAME="manpu"
+TEST_PLAN_NAME="manpu"
 BUILD_CONFIGURATION="${BUILD_CONFIGURATION:-Debug}"
 SIMULATOR_NAME="${SIMULATOR_NAME:-iPhone 17}"
-DERIVED_DATA_PATH="${DERIVED_DATA_PATH:-/tmp/bika-derived}"
+DERIVED_DATA_PATH="${DERIVED_DATA_PATH:-/tmp/manpu-derived}"
 RESULTS_DIR="${RESULTS_DIR:-$ROOT_DIR/artifacts/test-results}"
 DESTINATION="platform=iOS Simulator,name=${SIMULATOR_NAME},OS=latest"
 
@@ -23,7 +23,7 @@ usage() {
 
 可选环境变量:
   SIMULATOR_NAME       默认 iPhone 17
-  DERIVED_DATA_PATH    默认 /tmp/bika-derived
+  DERIVED_DATA_PATH    默认 /tmp/manpu-derived
   RESULTS_DIR          默认 <repo>/artifacts/test-results
   BUILD_CONFIGURATION  默认 Debug
 EOF
@@ -62,8 +62,8 @@ prepare_ui_simulator() {
   xcrun simctl shutdown "$simulator_udid" >/dev/null 2>&1 || true
   xcrun simctl boot "$simulator_udid" >/dev/null 2>&1 || true
   xcrun simctl bootstatus "$simulator_udid" -b
-  xcrun simctl terminate "$simulator_udid" com.noasse.bika >/dev/null 2>&1 || true
-  xcrun simctl terminate "$simulator_udid" com.noasse.bikaUITests.xctrunner >/dev/null 2>&1 || true
+  xcrun simctl terminate "$simulator_udid" com.noasse.manpu >/dev/null 2>&1 || true
+  xcrun simctl terminate "$simulator_udid" com.noasse.manpuUITests.xctrunner >/dev/null 2>&1 || true
 }
 
 prepare_directories() {
@@ -93,7 +93,7 @@ run_unit_without_building() {
   run_xcodebuild \
     test-without-building \
     -only-test-configuration Unit \
-    -only-testing:bikaTests \
+    -only-testing:manpuTests \
     -resultBundlePath "$RESULTS_DIR/unit.xcresult"
 }
 
@@ -103,7 +103,7 @@ run_ui_smoke_without_building() {
   run_xcodebuild \
     test-without-building \
     -only-test-configuration "UI Smoke" \
-    -only-testing:bikaUITests \
+    -only-testing:manpuUITests \
     -resultBundlePath "$RESULTS_DIR/ui-smoke.xcresult"
 }
 

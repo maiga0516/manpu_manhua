@@ -1,6 +1,6 @@
 [简体中文](README.zh-CN.md)
 
-# Bika-iOS
+# manpu
 
 A SwiftUI-based iOS comic reader that brings browsing, search, detail, reading, comments, favourites, and progress recovery into one cohesive app flow.
 
@@ -10,7 +10,7 @@ A SwiftUI-based iOS comic reader that brings browsing, search, detail, reading, 
 
 ## Overview
 
-Bika-iOS is built around real reading workflows instead of isolated UI demos. The project covers the full path from discovery to long-session reading:
+manpu is built around real reading workflows instead of isolated UI demos. The project covers the full path from discovery to long-session reading:
 
 - browse comics through categories and leaderboards
 - search with sorting, pagination, and state restoration
@@ -43,45 +43,45 @@ The repository also serves as a practical SwiftUI reference project for:
 
 Several list-based pages reuse a common pagination pattern instead of each carrying a separate state machine.
 
-- [ComicResultsViewModel.swift](bika/ViewModels/ComicResultsViewModel.swift)
-- [PaginatedComicResultsView.swift](bika/Views/Helpers/PaginatedComicResultsView.swift)
+- [ComicResultsViewModel.swift](manpu/ViewModels/ComicResultsViewModel.swift)
+- [PaginatedComicResultsView.swift](manpu/Views/Helpers/PaginatedComicResultsView.swift)
 
 ### Composed comic detail screen
 
 The comic detail experience is organized as smaller dedicated sections instead of a single oversized view file.
 
-- [ComicDetailView.swift](bika/Views/ComicDetailView.swift)
-- [ComicDetailSections.swift](bika/Views/ComicDetailSections.swift)
+- [ComicDetailView.swift](manpu/Views/ComicDetailView.swift)
+- [ComicDetailSections.swift](manpu/Views/ComicDetailSections.swift)
 
 ### Progress recovery and reading continuity
 
 The reader persists chapter and page position so users can return directly to where they left off.
 
-- [ComicReaderView.swift](bika/Views/ComicReaderView.swift)
-- [ReadingProgressManager.swift](bika/Views/Helpers/ReadingProgressManager.swift)
+- [ComicReaderView.swift](manpu/Views/ComicReaderView.swift)
+- [ReadingProgressManager.swift](manpu/Views/Helpers/ReadingProgressManager.swift)
 
 ### Injectable dependencies and mock-first tests
 
 The app can switch to fixture-backed dependencies for repeatable local and CI verification.
 
-- [AppDependencies.swift](bika/Support/AppDependencies.swift)
-- [MockURLProtocol.swift](bika/Support/MockURLProtocol.swift)
-- [SmokeFixtureRouter.swift](bika/Support/SmokeFixtureRouter.swift)
+- [AppDependencies.swift](manpu/Support/AppDependencies.swift)
+- [MockURLProtocol.swift](manpu/Support/MockURLProtocol.swift)
+- [SmokeFixtureRouter.swift](manpu/Support/SmokeFixtureRouter.swift)
 
 ## Project Structure
 
 ```text
 .
-├── bika/                  # Application source code
-├── bikaTests/             # Unit tests
-├── bikaUITests/           # UI smoke tests
+├── manpu/                  # Application source code
+├── manpuTests/             # Unit tests
+├── manpuUITests/           # UI smoke tests
 ├── scripts/test.sh        # Unified local test entry
 ├── TESTING.md             # Testing guide
-├── bika项目文档.md         # Architecture and maintenance notes
+├── manpu项目文档.md         # Architecture and maintenance notes
 └── .github/workflows/     # CI workflows
 ```
 
-Within `bika/`, the source tree is organized by responsibility:
+Within `manpu/`, the source tree is organized by responsibility:
 
 - `Models`: response models and decoding rules
 - `Network`: endpoints, API client, signing, and error definitions
@@ -144,7 +144,7 @@ Current maintenance direction:
 ## Documentation
 
 - Testing guide: [TESTING.md](TESTING.md)
-- Architecture and maintenance notes: [bika项目文档.md](bika项目文档.md)
+- Architecture and maintenance notes: [manpu项目文档.md](manpu项目文档.md)
 
 ## License
 

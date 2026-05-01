@@ -1,6 +1,6 @@
 [English](README.md)
 
-# Bika-iOS
+# manpu
 
 一个基于 SwiftUI 的 iOS 漫画阅读项目，把浏览、搜索、详情、阅读、评论、收藏和进度恢复串成一条完整的使用链路。
 
@@ -10,7 +10,7 @@
 
 ## 项目简介
 
-Bika-iOS 不是只展示几个独立页面的 Demo，而是围绕真实阅读流程搭建的完整客户端。项目覆盖了从发现内容到长时间阅读的核心体验：
+manpu 不是只展示几个独立页面的 Demo，而是围绕真实阅读流程搭建的完整客户端。项目覆盖了从发现内容到长时间阅读的核心体验：
 
 - 通过分类和排行榜浏览漫画
 - 通过搜索完成排序、翻页与结果恢复
@@ -43,45 +43,45 @@ Bika-iOS 不是只展示几个独立页面的 Demo，而是围绕真实阅读流
 
 多个列表型页面复用了同一套分页逻辑，而不是每个页面各自维护一份独立状态机。
 
-- [ComicResultsViewModel.swift](bika/ViewModels/ComicResultsViewModel.swift)
-- [PaginatedComicResultsView.swift](bika/Views/Helpers/PaginatedComicResultsView.swift)
+- [ComicResultsViewModel.swift](manpu/ViewModels/ComicResultsViewModel.swift)
+- [PaginatedComicResultsView.swift](manpu/Views/Helpers/PaginatedComicResultsView.swift)
 
 ### 组合式详情页结构
 
 漫画详情页已经拆成更清晰的分区组合，而不是继续堆在一个超长的 View 文件里。
 
-- [ComicDetailView.swift](bika/Views/ComicDetailView.swift)
-- [ComicDetailSections.swift](bika/Views/ComicDetailSections.swift)
+- [ComicDetailView.swift](manpu/Views/ComicDetailView.swift)
+- [ComicDetailSections.swift](manpu/Views/ComicDetailSections.swift)
 
 ### 阅读恢复与连续性
 
 阅读器会持久化章节和页码位置，用户可以更自然地回到上次中断的位置。
 
-- [ComicReaderView.swift](bika/Views/ComicReaderView.swift)
-- [ReadingProgressManager.swift](bika/Views/Helpers/ReadingProgressManager.swift)
+- [ComicReaderView.swift](manpu/Views/ComicReaderView.swift)
+- [ReadingProgressManager.swift](manpu/Views/Helpers/ReadingProgressManager.swift)
 
 ### 可注入依赖与 mock 优先测试
 
 应用支持切换到基于 fixture 的依赖配置，方便本地和 CI 做稳定、可重复的验证。
 
-- [AppDependencies.swift](bika/Support/AppDependencies.swift)
-- [MockURLProtocol.swift](bika/Support/MockURLProtocol.swift)
-- [SmokeFixtureRouter.swift](bika/Support/SmokeFixtureRouter.swift)
+- [AppDependencies.swift](manpu/Support/AppDependencies.swift)
+- [MockURLProtocol.swift](manpu/Support/MockURLProtocol.swift)
+- [SmokeFixtureRouter.swift](manpu/Support/SmokeFixtureRouter.swift)
 
 ## 项目结构
 
 ```text
 .
-├── bika/                  # 应用源代码
-├── bikaTests/             # 单元测试
-├── bikaUITests/           # UI Smoke 测试
+├── manpu/                  # 应用源代码
+├── manpuTests/             # 单元测试
+├── manpuUITests/           # UI Smoke 测试
 ├── scripts/test.sh        # 统一的本地测试入口
 ├── TESTING.md             # 测试说明
-├── bika项目文档.md         # 架构与维护说明
+├── manpu项目文档.md         # 架构与维护说明
 └── .github/workflows/     # CI 工作流
 ```
 
-`bika/` 目录内部按职责划分：
+`manpu/` 目录内部按职责划分：
 
 - `Models`：响应模型与解码规则
 - `Network`：接口定义、API Client、签名与错误类型
@@ -144,7 +144,7 @@ GitHub Actions 工作流：
 ## 文档
 
 - 测试说明：[TESTING.md](TESTING.md)
-- 架构与维护说明：[bika项目文档.md](bika项目文档.md)
+- 架构与维护说明：[manpu项目文档.md](manpu项目文档.md)
 
 ## License
 
